@@ -15,7 +15,7 @@ jobs:
       pull-requests: write
     runs-on: ubuntu-latest
     env:
-      PYTHON_VERSION: 3.12
+      PYTHON_VERSION: "3.13"
       # githubのコンソールから入力したリリース名を環境変数へ保存
       RELEASE_BRANCH_NAME: release/${{ github.event.inputs.version }}
       RELEASE_VERSION: ${{ github.event.inputs.version }}

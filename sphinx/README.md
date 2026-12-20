@@ -1,8 +1,8 @@
 ## setup environment for spinx
 
-1. Prepare python >= 3.8 environment by venv or other means. For example: `python -m venv .venv_sphinx`.
+1. Prepare python >= 3.13 environment by venv or other means. For example: `python -m venv .venv_sphinx`.
 2. Activate above environment.
-3. Install modules by command `pip install -r requirements_sphinx.txt`.
+3. Install modules by command `pip install -r requirements_sphinx.lock.txt`.
 
 ## steps to build documents
 

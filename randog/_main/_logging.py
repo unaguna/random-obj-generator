@@ -23,6 +23,7 @@ class CmdLogFormatter(logging.Formatter):
         custom_record.levelname = record.levelname.lower()
         if self._remove_traceback:
             custom_record.exc_info = None
+            custom_record.exc_text = None
             custom_record.stack_info = None
         return logging.Formatter.format(self, custom_record)
 

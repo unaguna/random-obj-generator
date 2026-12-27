@@ -7,6 +7,25 @@ from unittest.mock import patch
 import pytest
 
 import randog.__main__
+from randog._main._logging import CmdLogFormatter
+
+
+def test_cmd_log_formatter_omits_traceback_cached_by_another_handler():
+    try:
+        raise ValueError("detail")
+    except ValueError:
+        record = logging.LogRecord(
+            __name__, logging.ERROR, __file__, 0, "failed", (), sys.exc_info()
+        )
+
+    # A previous handler has already formatted this exception.
+    full = logging.Formatter().format(record)
+    assert "ValueError: detail" in full
+    cached = record.exc_text
+
+    assert CmdLogFormatter(remove_traceback=True).format(record) == "failed"
+    assert record.exc_text == cached
+    assert CmdLogFormatter().format(record) == full
 
 
 _PARAM_MODE_OPTIONS = [

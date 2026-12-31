@@ -191,6 +191,24 @@ def test__random_timedelta__unit(minimum, maximum, unit, expected_value):
     assert (value / unit).is_integer()
 
 
+@pytest.mark.parametrize(
+    ("unit", "expected_maximum"),
+    (
+        (dt.timedelta(seconds=10), dt.timedelta(seconds=100)),
+        (dt.timedelta(seconds=-10), dt.timedelta(seconds=100)),
+        (dt.timedelta(seconds=1), dt.timedelta(minutes=1)),
+        (dt.timedelta.max, dt.timedelta.max),
+    ),
+)
+def test__random_timedelta__unit_only(unit, expected_maximum):
+    factory = randog.factory.randtimedelta(unit=unit, rnd=random.Random(12))
+    expected = randog.factory.randtimedelta(
+        dt.timedelta(0), expected_maximum, unit=unit, rnd=random.Random(12)
+    )
+
+    assert list(factory.iter(20)) == list(expected.iter(20))
+
+
 def test__random_timedelta__error_when_unit_is_zero():
     with pytest.raises(FactoryConstructionError) as e_ctx:
         randog.factory.randtimedelta(unit=dt.timedelta(0))

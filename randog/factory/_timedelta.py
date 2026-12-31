@@ -148,8 +148,12 @@ class TimedeltaRandomFactory(Factory[dt.timedelta]):
         else:
             if unit is None:
                 return _ZERO, _DAY, _HOUR
-            else:
+            if unit in _NEXT:
                 return _ZERO, _NEXT[unit], unit
+
+            # As with a single bound, use ten steps if they fit in a timedelta.
+            steps = min(10, dt.timedelta.max // unit)
+            return _ZERO, steps * unit, unit
 
 
 def calc_unit(
